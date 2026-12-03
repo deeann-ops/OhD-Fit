@@ -1,4 +1,4 @@
-# workout_tracker
+# OD Fit
 
 A new Flutter project.
 
