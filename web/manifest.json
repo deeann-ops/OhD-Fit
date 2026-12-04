@@ -1,6 +1,6 @@
 {
-    "name": "workout_tracker",
-    "short_name": "workout_tracker",
+    "name": "OD Fit",
+    "short_name": "OD Fit",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
