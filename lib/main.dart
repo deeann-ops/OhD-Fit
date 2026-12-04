@@ -92,7 +92,8 @@ class _WorkoutPageState extends State<WorkoutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('OD Fit')),
+      appBar: AppBar(title: const Text('OhD Fit')),
+
       body: Column(
         children: [
           Padding(
