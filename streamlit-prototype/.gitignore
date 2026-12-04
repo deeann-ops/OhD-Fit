@@ -1,1 +1,2 @@
-OhDfit.db
+*.db
+__pycache__/
