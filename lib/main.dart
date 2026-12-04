@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'theme.dart';
+
+final ValueNotifier<ThemeMode> themeMode = ValueNotifier(ThemeMode.dark);
+
 void main() => runApp(const WorkoutTrackerApp());
 
 class WorkoutTrackerApp extends StatelessWidget {
@@ -7,13 +11,17 @@ class WorkoutTrackerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Workout Tracker',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: true,
-      ),
-      home: const WorkoutPage(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeMode,
+      builder: (context, mode, _) {
+        return MaterialApp(
+          title: 'ohDFit',
+          theme: lightTheme,
+          darkTheme: darkTheme,
+          themeMode: mode,
+          home: const WorkoutPage(),
+        );
+      },
     );
   }
 }

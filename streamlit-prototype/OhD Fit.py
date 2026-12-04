@@ -3,7 +3,7 @@ from datetime import date
 import sqlite3
 from pathlib import Path
 
-st.set_page_config(page_title='ohDFit', page_icon='∞', layout='wide')
+st.set_page_config(page_title='OhD Fit', page_icon='∞', layout='wide')
 db = sqlite3.connect(Path(__file__).with_name('odfit.db'))
 db.execute('CREATE TABLE IF NOT EXISTS logs (day TEXT, kind TEXT, name TEXT, amount REAL, calories REAL)')
 
@@ -19,7 +19,7 @@ def total(kind, column='amount'):
 
 themes = {'Electric': ('#101c29', '#a8ff36', '#27d9c5'), 'Ocean': ('#10233b', '#60a5fa', '#2dd4bf'), 'Balance': ('#142820', '#86efac', '#34d399')}
 with st.sidebar:
-	st.title('hDFit')
+	st.title('OhD Fit')
 	theme = st.selectbox('App theme', list(themes))
 	page = st.radio('Navigation', ['Overview', 'Activity', 'Nutrition', 'Progress', 'Premium'])
 bg, accent, teal = themes[theme]
@@ -29,7 +29,7 @@ st.markdown(f'''<style>
 [data-testid="stMetricValue"] {{color:{accent};}}
 .odlogo {{font-size:48px;font-weight:900;letter-spacing:-5px;color:{accent};font-style:italic;}}
 .tag {{color:{teal};letter-spacing:3px;font-size:12px;}}
-</style><div class="odlogo">ohDFit</div><div class="tag">MOVE • FUEL • EVOLVE</div>''', unsafe_allow_html=True)
+</style><div class="odlogo">OhD Fit</div><div class="tag">MOVE • FUEL • EVOLVE</div>''', unsafe_allow_html=True)
 
 if page == 'Overview':
 	st.header('Your daily performance')
@@ -81,7 +81,7 @@ elif page == 'Progress':
 	else:
 		st.info('Log your first weight to start your chart.')
 else:
-	st.header('OhD FIT Premium')
+	st.header('OhD Fit Premium')
 	st.subheader('$9.99 / month')
 	st.write('AI food assistant • Recipe discovery • Personalized meal ideas')
 	st.info('Coming soon: this prototype does not collect payments or connect to an AI service.')
